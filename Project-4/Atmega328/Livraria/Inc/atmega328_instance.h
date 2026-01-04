@@ -114,7 +114,7 @@ typedef volatile struct {
 	TC0_ocra ocr0a; // 0x47
 	TC0_ocrb ocr0b; // 0x48
 	uint8_t fill2[37]; // (6E - 48) - 1
-	TC1_imsk timsk0; // 0x6E
+	TC0_imsk timsk0; // 0x6E
 } Atmega328TimerCounter0_TypeDef;
 
 // Timer/Counter, 8-bit A sync Compare (TC0)
