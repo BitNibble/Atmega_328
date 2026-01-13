@@ -16,8 +16,7 @@ static USART0 atmega328_usart0;
 static BUFF rx0buff;
 static UARTvar UART0_Rx;
 
-static UARTvar UART0_RxBuf[UART0_RX_BUFFER_SIZE] = {0};
-static const uint16_t uart0_rx_buffer_size = (UART0_RX_BUFFER_SIZE - 1);
+static UARTvar UART0_RxBuf[UART0_RX_BUFFER_SIZE + 1] = {0};
 static uint8_t UART0_LastRxError;
 static uint8_t uart0flag;
 
@@ -45,7 +44,7 @@ USART0 usart0_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits,
 {
 	uart0flag = 1;
 	uint16_t ubrr = 0;
-	rx0buff = buff_enable( uart0_rx_buffer_size, UART0_RxBuf );
+	rx0buff = buff_enable( UART0_RX_BUFFER_SIZE, UART0_RxBuf );
 	ubrr = BAUDRATEnormal(baud);
 	// V-table
 	atmega328_usart0.read = uart0_read;
@@ -122,7 +121,7 @@ USART0 usart0_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits,
 			break;
 		}
 	#endif
-	cpu_reg()->sreg.par.i = 1;
+	dev()->cpu->sreg.par.i = 1;
 	return atmega328_usart0;
 }
 

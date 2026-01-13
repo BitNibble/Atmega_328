@@ -16,89 +16,72 @@ static ATMEGA328 setup_atmega328;
 /*** File Procedure & Function ***/
 ATMEGA328 atmega328_enable(void){
 	/***GPWR***/
-	setup_atmega328.gpwr_reg = gpwr_reg();
+	setup_atmega328.gpwr_reg = dev()->gpwr;
 	/***AC***/
-	setup_atmega328.ac_reg = ac_reg();
-	setup_atmega328.ac_did_reg = ac_did_reg();
+	setup_atmega328.ac_reg = dev()->ac;
 	/***ADC***/
-	setup_atmega328.adc_reg = adc_reg();
+	setup_atmega328.adc_reg = dev()->adc;
 	#if defined(_ANALOG_MODULE_)
 		setup_atmega328.adc_enable = adc_enable;
 		setup_atmega328.adc = adc();
 	#endif
 	/***CPU***/
-	setup_atmega328.cpu_reg = cpu_reg();
-	setup_atmega328.cpu_gpio012_reg = cpu_gpio012_reg();
+	setup_atmega328.cpu_reg = dev()->cpu;
 	/***EEPROM***/
-	setup_atmega328.eeprom_reg = eeprom_reg();
+	setup_atmega328.eeprom_reg = dev()->eeprom;
 	#if defined(_EEPROM_MODULE_)
 		setup_atmega328.eeprom_enable = eeprom_enable;
 		setup_atmega328.eeprom = eeprom();
 	#endif
 	/***EXINT***/
-	setup_atmega328.exint_reg = exint_reg();
-	setup_atmega328.exint_iflag_reg = exint_iflag_reg();
-	setup_atmega328.exint_imask_reg = exint_imask_reg();
-	setup_atmega328.exint_pcmask_reg = exint_pcmask_reg();
+	setup_atmega328.exint_reg = dev()->exint;
 	#if defined(_INTERRUPT_MODULE_)
 		setup_atmega328.exint_enable = exint_enable;
 		setup_atmega328.exint = exint();
 	#endif
 	/***PORTB***/
-	setup_atmega328.gpiob_reg = gpiob_reg();
+	setup_atmega328.gpiob_reg = dev()->gpiob;
 	/***PORTC***/
-	setup_atmega328.gpioc_reg = gpioc_reg();
+	setup_atmega328.gpioc_reg = dev()->gpioc;
 	/***PORTD***/
-	setup_atmega328.gpiod_reg = gpiod_reg();
+	setup_atmega328.gpiod_reg = dev()->gpiod;
 	/***SPI***/
-	setup_atmega328.spi_reg = spi_reg();
+	setup_atmega328.spi_reg = dev()->spi;
 	#if defined(_SPI_MODULE_)
 		setup_atmega328.spi_enable = spi_enable;
 		setup_atmega328.spi = spi();
 	#endif
 	/***TC1***/
-	setup_atmega328.tc1_reg = tc1_reg();
-	setup_atmega328.tc1_gcontrol_reg = tc_gcontrol_reg();
-	setup_atmega328.tc1_iflag_reg = tc_iflag_reg();
-	setup_atmega328.tc1_imask_reg = tc_imask_reg();
-	setup_atmega328.tc1_compare_reg = tc1_compare_reg();
+	setup_atmega328.tc1_reg = dev()->tc1;
 	#if defined(_TIMER1_MODULE_)
 		setup_atmega328.tc1_enable = tc1_enable;
 		setup_atmega328.tc1 = tc1();
 	#endif
 	/***TC0***/
-	setup_atmega328.tc0_reg = tc0_reg();
-	setup_atmega328.tc0_gcontrol_reg = tc_gcontrol_reg();
-	setup_atmega328.tc0_iflag_reg = tc_iflag_reg();
-	setup_atmega328.tc0_imask_reg = tc_imask_reg();
-	setup_atmega328.tc0_compare_reg = tc0_compare_reg();
+	setup_atmega328.tc0_reg = dev()->tc0;
 	#if defined(_TIMER0_MODULE_)
 		setup_atmega328.tc0_enable = tc0_enable;
 		setup_atmega328.tc0 = tc0();
 	#endif
 	/***TC2***/
-	setup_atmega328.tc2_reg = tc2_reg();
-	setup_atmega328.tc2_gcontrol_reg = tc_gcontrol_reg();
-	setup_atmega328.tc2_iflag_reg = tc_iflag_reg();
-	setup_atmega328.tc2_imask_reg = tc_imask_reg();
-	setup_atmega328.tc2_compare_reg = tc2_compare_reg();
+	setup_atmega328.tc2_reg = dev()->tc2;
 	#if defined(_TIMER2_MODULE_)
 		setup_atmega328.tc2_enable = tc2_enable;
 		setup_atmega328.tc2 = tc2();
 	#endif
 	/***TWI***/
-	setup_atmega328.twi_reg = twi_reg();
+	setup_atmega328.twi_reg = dev()->twi;
 	#if defined(_TWI_MODULE_)
 		setup_atmega328.twi_enable = twi_enable;
 		setup_atmega328.twi = twi();
 	#endif
 	/***USART***/
-	setup_atmega328.usart0_reg = usart0_reg();
+	setup_atmega328.usart0_reg = dev()->usart0;
 	#if defined(_USART0_MODULE_)
 		setup_atmega328.usart0_enable = usart0_enable;
 	#endif
 	/***WDT***/
-	setup_atmega328.wdt_reg = wdt_reg();
+	setup_atmega328.wdt_reg = dev()->wdt;
 	/*** Pointer Function***/
 	setup_atmega328.Clock_Prescaler_Select = Atmega328ClockPrescalerSelect;
 	setup_atmega328.Move_Interrupts_To_Boot = Atmega328MoveInterruptsToBoot;
