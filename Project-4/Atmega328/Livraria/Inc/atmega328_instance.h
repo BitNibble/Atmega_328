@@ -53,7 +53,7 @@ typedef volatile struct {
 // Analog Comparator (AC)
 typedef volatile struct {
 	ACSR_Type acsr; // 0x50 [acsr]
-	uint8_t fill[46]; // (0x7F - 0x50) - 1
+	uint8_t fill0[46]; // (0x7F - 0x50) - 1
 	DIDR1_Type didr1; // 0x7F
 } Atmega328AnalogComparator_TypeDef;
 
@@ -63,7 +63,7 @@ typedef volatile struct {
 	ADCSRA_Type adcsra; // 0x7A
 	ADCSRB_Type adcsrb; // 0x7B
 	ADMUX_Type admux; // 0x7C
-	uint8_t fill; // (0x7E - 0x7C) - 1
+	uint8_t fill0; // (0x7E - 0x7C) - 1
 	DIDR0_Type didr0; // 0x7E
 } Atmega328AnalogToDigitalConverter_TypeDef;
 
@@ -142,15 +142,15 @@ typedef volatile struct {
 // Timer/Counter, 16-bit (TC1)
 typedef volatile struct {
 	TIFR1_Type tifr1; // 0x36
-	uint8_t fill1[12]; // (0x43 - 0x36) - 1
+	uint8_t fill0[12]; // (0x43 - 0x36) - 1
 	GTCCR_Type gtccr; // 0x43
-	uint8_t fill2[43]; // (0x6F - 0x43) - 1
+	uint8_t fill1[43]; // (0x6F - 0x43) - 1
 	TIMSK1_Type timsk1; // 0x6F
-	uint8_t fill3[16]; // (0x80 - 0x6F) - 1
+	uint8_t fill2[16]; // (0x80 - 0x6F) - 1
 	TCCR1A_Type tccr1a; // 0x80
 	TCCR1B_Type tccr1b; // 0x81
 	TCCR1C_Type tccr1c; // 0x82
-	uint8_t fill4; // (0x84 - 0x82) - 1
+	uint8_t fill3; // (0x84 - 0x82) - 1
 	U_word tcnt1; // 0x84 0x85
 	U_word icr1; // 0x86 0x87
 	U_word ocr1a; // 0x88 0x89
@@ -160,31 +160,31 @@ typedef volatile struct {
 // Timer/Counter, 8-bit A sync (TC0)
 typedef volatile struct {
 	TIFR0_Type tifr0; // 0x35
-	uint8_t fill1[13]; // (43 - 35) - 1
+	uint8_t fill0[13]; // (43 - 35) - 1
 	GTCCR_Type gtccr; // 0x43
 	TCCR0A_Type tccr0a; // 0x44
 	TCCR0B_Type tccr0b; // 0x45
 	U_byte tcnt0; // 0x46
 	U_byte ocr0a; // 0x47
 	U_byte ocr0b; // 0x48
-	uint8_t fill2[37]; // (6E - 48) - 1
+	uint8_t fill1[37]; // (6E - 48) - 1
 	TIMSK0_Type timsk0; // 0x6E
 } Atmega328TimerCounter0_TypeDef;
 
 // Timer/Counter, 8-bit (TC2)
 typedef volatile struct {
 	TIFR2_Type tifr2; // 0x37
-	uint8_t fill1[11]; // (0x43 - 0x37) - 1
+	uint8_t fill0[11]; // (0x43 - 0x37) - 1
 	GTCCR_Type gtccr; // 0x43
-	uint8_t fill2[44]; // (0x70 - 0x43) - 1
+	uint8_t fill1[44]; // (0x70 - 0x43) - 1
 	TIMSK2_Type timsk2; // 0x70
-	uint8_t fill3[63]; // (0xB0 - 0x70) - 1
+	uint8_t fill2[63]; // (0xB0 - 0x70) - 1
 	TCCR2A_Type tccr2a; // 0xB0
 	TCCR2B_Type tccr2b; // 0xB1
 	U_byte tcnt2; // 0xB2
 	U_byte ocr2a; // 0xB3
 	U_byte ocr2b; // 0xB4
-	uint8_t fill4; // (0xB6 - 0xB4) - 1
+	uint8_t fill3; // (0xB6 - 0xB4) - 1
 	ASSR_Type assr; // 0xB6
 } Atmega328TimerCounter2_TypeDef;
 
@@ -203,7 +203,7 @@ typedef volatile struct {
 	UCSR0A_Type ucsr0a; // 0xC0
 	UCSR0B_Type ucsr0b; // 0xC1
 	UCSR0C_Type ucsr0c; // 0xC2
-	uint8_t fill; // (0xC4 - 0xC2) - 1
+	uint8_t fill0; // (0xC4 - 0xC2) - 1
 	U_word ubrr0; // 0xC4 0xC5
 	U_byte udr0; // 0xC6
 } Atmega328Usart0_TypeDef;

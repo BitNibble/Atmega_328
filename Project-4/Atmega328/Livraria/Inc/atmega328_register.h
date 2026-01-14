@@ -99,25 +99,21 @@ typedef union {
 // Reserved 0x3A
 typedef union {
 	struct{
-		uint8_t pcif0:1;
-		uint8_t pcif1:1;
-		uint8_t pcif2:1;
+		uint8_t pcif:3;
 		uint8_t fill0:5;
 	}par;
 	uint8_t var;
 } PCIFR_Type; // 0x3B
 typedef union {
 	struct{
-		uint8_t intf0:1;
-		uint8_t intf1:1;
+		uint8_t intf:2;
 		uint8_t fill0:6;
 	}par;
 	uint8_t var;
 } EIFR_Type; // 0x3C
 typedef union {
 	struct{
-		uint8_t int0:1;
-		uint8_t int1:1;
+		uint8_t inter:2;
 		uint8_t fill0:6;
 	}par;
 	uint8_t var;
