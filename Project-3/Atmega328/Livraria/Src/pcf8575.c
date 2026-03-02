@@ -51,7 +51,5 @@ uint16_t PCF8575_readhbits(pcf8575_parameter *par, uint16_t hbits)
 	return (readhlbyte(data) & hbits);
 }
 
-/***File Interrupt***/
-
 /*** EOF ***/
 
