@@ -3,7 +3,7 @@
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega 328
-Update:	  10072025
+Update:	  13012026
 **********************************************************/
 #include "atmega328.h"
 #include <stdarg.h>
@@ -16,18 +16,19 @@ unsigned int ft_Delay_Lock[FTDELAY_SIZE] = {0};
 unsigned int ftCounter[FTDELAY_SIZE] = {0};
 
 /*******************************/
-/**** SECOND HARDWARE LAYER ****/
+/**** THIRD HARDWARE LAYER ****/
 /*******************************/
 static dev_atmega328 atmega328_setup = {
 		.gpwr = (Atmega328GPWR_TypeDef*) 0x0000,
+		.gpiar = (Atmega328GPIAR_TypeDef*) 0x001A,
 		.ac = (Atmega328AnalogComparator_TypeDef*) 0x0050,
 		.adc = (Atmega328AnalogToDigitalConverter_TypeDef*) 0x0078,
 		.cpu = (Atmega328CPURegister_TypeDef*) 0x003E,
 		.eeprom = (Atmega328Eeprom_TypeDef*) 0x003F,
 		.exint = (Atmega328ExternalInterrupt_TypeDef*) 0x003B,
-		.portb = (Atmega328PORTB_TypeDef*) 0x0023,
-		.portc = (Atmega328PORTC_TypeDef*) 0x0026,
-		.portd = (Atmega328PORTD_TypeDef*) 0x0029,
+		.gpiob = (Atmega328PORTB_TypeDef*) 0x0023,
+		.gpioc = (Atmega328PORTC_TypeDef*) 0x0026,
+		.gpiod = (Atmega328PORTD_TypeDef*) 0x0029,
 		.spi = (Atmega328SerialPeripherialInterface_TypeDef*) 0x004C,
 		.tc1 = (Atmega328TimerCounter1_TypeDef*) 0x0036,
 		.tc0 = (Atmega328TimerCounter0_TypeDef*) 0x0035,
@@ -38,160 +39,6 @@ static dev_atmega328 atmega328_setup = {
 };
 
 dev_atmega328* dev(void){ return (dev_atmega328*) &atmega328_setup; }
-
-/*****************************/
-/**** MAIN HARDWARE LAYER ****/
-/*****************************/
-// GPWR
-Atmega328GPWR_TypeDef* gpwr_reg(void)
-{
-	return (Atmega328GPWR_TypeDef*) 0x0000;
-}
-// I/O Port (PORTB)
-Atmega328PORTB_TypeDef* gpiob_reg(void)
-{
-	return (Atmega328PORTB_TypeDef*) 0x0023;
-}
-// I/O Port (PORTC)
-Atmega328PORTC_TypeDef* gpioc_reg(void)
-{
-	return (Atmega328PORTC_TypeDef*) 0x0026;
-}
-// I/O Port (PORTD)
-Atmega328PORTD_TypeDef* gpiod_reg(void)
-{
-	return (Atmega328PORTD_TypeDef*) 0x0029;
-}
-// Timer/Counter 0, 1 and 2 Interrupt Flag
-Atmega328TimerInterruptFlag_TypeDef* tc_iflag_reg(void)
-{
-	return (Atmega328TimerInterruptFlag_TypeDef*) 0x0035;
-}
-// External Interrupts Flag (EXINT)
-Atmega328ExternalInterruptFlag_TypeDef* exint_iflag_reg(void)
-{
-	return (Atmega328ExternalInterruptFlag_TypeDef*) 0x003B;
-}
-// External Interrupts Mask (EXINT)
-Atmega328ExternalInterruptMask_TypeDef* exint_imask_reg(void)
-{
-	return (Atmega328ExternalInterruptMask_TypeDef*) 0x003D;
-}
-// CPU Register Gpio0 (CPU)
-Atmega328CpuGeneralPurposeIoRegister0_TypeDef* cpu_gpio0_reg(void)
-{
-	return (Atmega328CpuGeneralPurposeIoRegister0_TypeDef*) 0x003E;
-}
-// EEPROM (EEPROM)
-Atmega328Eeprom_TypeDef* eeprom_reg(void)
-{
-	return (Atmega328Eeprom_TypeDef*) 0x003F;
-}
-// TIMER General Control
-Atmega328TimerGeneralControlRegister_TypeDef* tc_gcontrol_reg(void)
-{
-	return (Atmega328TimerGeneralControlRegister_TypeDef*) 0x0043;
-}
-// Timer/Counter, 8-bit A sync (TC0)
-Atmega328TimerCounter0_TypeDef* tc0_reg(void)
-{
-	return (Atmega328TimerCounter0_TypeDef*) 0x0035;
-}
-// Timer/Counter, 8-bit A sync Compare (TC0)
-Atmega328TimerCompareRegister0_TypeDef* tc0_compare_reg(void)
-{
-	return (Atmega328TimerCompareRegister0_TypeDef*) 0x0047;
-}
-// CPU Register Gpio1 (CPU)
-Atmega328CpuGeneralPurposeIoRegister1_TypeDef* cpu_gpio1_reg(void)
-{
-	return (Atmega328CpuGeneralPurposeIoRegister1_TypeDef*) 0x004A;
-}
-// CPU Register Gpio012 (CPU)
-Atmega328CpuGeneralPurposeIoRegister_TypeDef* cpu_gpio012_reg(void)
-{
-	return (Atmega328CpuGeneralPurposeIoRegister_TypeDef*) 0x003E;
-}
-// CPU Register Gpio2 (CPU)
-Atmega328CpuGeneralPurposeIoRegister2_TypeDef* cpu_gpio2_reg(void)
-{
-	return (Atmega328CpuGeneralPurposeIoRegister2_TypeDef*) 0x004B;
-}
-// Serial Peripheral Interface (SPI)
-Atmega328SerialPeripherialInterface_TypeDef* spi_reg(void)
-{
-	return (Atmega328SerialPeripherialInterface_TypeDef*) 0x004C;
-}
-// Analog Comparator (AC)
-Atmega328AnalogComparator_TypeDef* ac_reg(void)
-{
-	return (Atmega328AnalogComparator_TypeDef*) 0x0050;
-}
-// Watchdog Timer (WDT)
-Atmega328WatchdogTimer_TypeDef* wdt_reg(void)
-{
-	return (Atmega328WatchdogTimer_TypeDef*) 0x0060;
-}
-// CPU Register (CPU)
-Atmega328CPURegister_TypeDef* cpu_reg(void)
-{
-	return (Atmega328CPURegister_TypeDef*) 0x003E;
-}
-// External Interrupts Pin Change Mask (EXINT)
-Atmega328ExternalInterruptPinChangeMask_TypeDef* exint_pcmask_reg(void)
-{
-	return (Atmega328ExternalInterruptPinChangeMask_TypeDef*) 0x006B;
-}
-// External Interrupts (EXINT)
-Atmega328ExternalInterrupt_TypeDef* exint_reg(void)
-{
-	return (Atmega328ExternalInterrupt_TypeDef*) 0x003B;
-}
-// Timer/Counter 0, 1 and 2 Interrupt Mask
-Atmega328TimerInterruptMask_TypeDef* tc_imask_reg(void)
-{
-	return (Atmega328TimerInterruptMask_TypeDef*) 0x006E;
-}
-// Analog to Digital Converter (ADC)
-Atmega328AnalogToDigitalConverter_TypeDef* adc_reg(void)
-{
-	return (Atmega328AnalogToDigitalConverter_TypeDef*) 0x0078;
-}
-// Analog Comparator Did (AC)
-Atmega328AnalogComparatorDid_TypeDef* ac_did_reg(void)
-{
-	return (Atmega328AnalogComparatorDid_TypeDef*) 0x007F;
-}
-// Timer/Counter, 16-bit (TC1)
-Atmega328TimerCounter1_TypeDef* tc1_reg(void)
-{
-	return (Atmega328TimerCounter1_TypeDef*) 0x0036;
-}
-// Timer/Counter, 16-bit Compare (TC1)
-Atmega328TimerCompareRegister1_TypeDef* tc1_compare_reg(void)
-{
-	return (Atmega328TimerCompareRegister1_TypeDef*) 0x0086;
-}
-// Timer/Counter, 8-bit (TC2)
-Atmega328TimerCounter2_TypeDef* tc2_reg(void)
-{
-	return (Atmega328TimerCounter2_TypeDef*) 0x0037;
-}
-// Timer/Counter, 8-bit Compare (TC2)
-Atmega328TimerCompareRegister2_TypeDef* tc2_compare_reg(void)
-{
-	return (Atmega328TimerCompareRegister2_TypeDef*) 0x00B3;
-}
-// Two Wire Serial Interface (TWI)
-Atmega328TwoWireSerialInterface_TypeDef* twi_reg(void)
-{
-	return (Atmega328TwoWireSerialInterface_TypeDef*) 0x00B8;
-}
-// USART (USART0)
-Atmega328Usart0_TypeDef* usart0_reg(void)
-{
-	return (Atmega328Usart0_TypeDef*) 0x00C0;
-}
 
 /*********************************************************************/
 /**************** Procedure and Function definition ******************/
@@ -387,24 +234,24 @@ void Atmega328ClockPrescalerSelect(volatile uint8_t prescaler)
 	volatile uint8_t sreg;
 	volatile uint8_t* clkpr = &CLKPR;
 	prescaler &= 0x0F;
-	sreg = cpu_reg()->sreg.var;
-	cpu_reg()->sreg.var &= ~(1 << 7);
+	sreg = dev()->cpu->sreg.var;
+	dev()->cpu->sreg.var &= ~(1 << 7);
 	
 	*clkpr = (1 << CLKPCE);
 	*clkpr = prescaler;
 	
-	cpu_reg()->sreg.var = sreg;
+	dev()->cpu->sreg.var = sreg;
 }
 void Atmega328MoveInterruptsToBoot(void)
 {
 	volatile uint8_t sreg;
-	sreg = cpu_reg()->sreg.var;
-	cpu_reg()->sreg.var &= ~(1 << 7);
+	sreg = dev()->cpu->sreg.var;
+	dev()->cpu->sreg.var &= ~(1 << 7);
 	
 	MCUCR = (1<<IVCE);
 	MCUCR = (1<<IVSEL);
 	
-	cpu_reg()->sreg.var = sreg;
+	dev()->cpu->sreg.var = sreg;
 }
 
 /******

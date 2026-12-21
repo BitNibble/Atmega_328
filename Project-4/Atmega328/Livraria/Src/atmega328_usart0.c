@@ -38,6 +38,8 @@ uint8_t USART0ParityError(void);
 uint8_t USART0ReadErrors(void);
 void USART0ClearErrors(void);
 void USART0DoubleTransmissionSpeed(void);
+void USART_RX_ISR(void);
+void USART_UDRE_ISR(void);
 
 /*** Handler ***/
 USART0 usart0_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits, unsigned int Parity )
@@ -121,6 +123,10 @@ USART0 usart0_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits,
 			break;
 		}
 	#endif
+	
+	irq()->uart->usart0->rxc = USART_RX_ISR;
+	irq()->uart->usart0->udre = USART_UDRE_ISR;
+	
 	dev()->cpu->sreg.par.i = 1;
 	return atmega328_usart0;
 }
@@ -170,7 +176,7 @@ void uart0_puts(UARTvar* s)
 }
 
 /*** Interrupts ***/
-ISR(USART_RX_vect)
+void USART_RX_ISR(void)
 {
 	unsigned char bit9;
 	unsigned char usr = 0;
@@ -185,7 +191,7 @@ ISR(USART_RX_vect)
 	rx0buff.push(&rx0buff.par, UART0_Rx);
 }
 
-ISR(USART_UDRE_vect)
+void USART_UDRE_ISR(void)
 {
 	UCSR0B &= ~(1 << UDRIE0);
 }

@@ -128,13 +128,16 @@
     <Compile Include="Livraria\Inc\74hc595.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\Inc\atcommands.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\Inc\atmega328.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328analog.h">
+    <Compile Include="Livraria\Inc\atmega328interrupt.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328interrupt.h">
+    <Compile Include="Livraria\Inc\atmega328mapping.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\atmega328timer0.h">
@@ -149,7 +152,13 @@
     <Compile Include="Livraria\Inc\atmega328twi.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\Inc\atmega328_analog.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\Inc\atmega328_instance.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\atmega328_irq.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\atmega328_register.h">
@@ -176,10 +185,19 @@
     <Compile Include="Livraria\Inc\function.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\Inc\hc05atcommands.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\Inc\hx711.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\keypad.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\l293d.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\lcd.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\lcd2p.h">
@@ -194,6 +212,9 @@
     <Compile Include="Livraria\Inc\pcf8563rtc.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\Inc\pcf8575.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\Inc\rotenc.h">
       <SubType>compile</SubType>
     </Compile>
@@ -206,13 +227,16 @@
     <Compile Include="Livraria\Src\74hc595.c">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\Src\atcommands.c">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\Src\atmega328.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega328analog.c">
+    <Compile Include="Livraria\Src\atmega328interrupt.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega328interrupt.c">
+    <Compile Include="Livraria\Src\atmega328mapping.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\atmega328timer0.c">
@@ -225,6 +249,12 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\atmega328twi.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\atmega328_analog.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\atmega328_irq.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\atmega328_usart0.c">
@@ -248,10 +278,19 @@
     <Compile Include="Livraria\Src\function.c">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\Src\hc05atcommands.c">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\Src\hx711.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\keypad.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\l293d.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\lcd.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\lcd2p.c">
@@ -264,6 +303,9 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\pcf8563rtc.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\pcf8575.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\rotenc.c">

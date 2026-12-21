@@ -43,13 +43,14 @@ C_SRCS +=  \
 ../Livraria/Src/74hc595.c \
 ../Livraria/Src/atcommands.c \
 ../Livraria/Src/atmega328.c \
-../Livraria/Src/atmega328analog.c \
 ../Livraria/Src/atmega328interrupt.c \
 ../Livraria/Src/atmega328mapping.c \
 ../Livraria/Src/atmega328timer0.c \
 ../Livraria/Src/atmega328timer1.c \
 ../Livraria/Src/atmega328timer2.c \
 ../Livraria/Src/atmega328twi.c \
+../Livraria/Src/atmega328_analog.c \
+../Livraria/Src/atmega328_irq.c \
 ../Livraria/Src/atmega328_usart0.c \
 ../Livraria/Src/atmegaeeprom.c \
 ../Livraria/Src/bt05atcommands.c \
@@ -60,6 +61,7 @@ C_SRCS +=  \
 ../Livraria/Src/hc05atcommands.c \
 ../Livraria/Src/hx711.c \
 ../Livraria/Src/keypad.c \
+../Livraria/Src/l293d.c \
 ../Livraria/Src/lcd.c \
 ../Livraria/Src/lcd2p.c \
 ../Livraria/Src/lfsm.c \
@@ -82,13 +84,14 @@ OBJS +=  \
 Livraria/Src/74hc595.o \
 Livraria/Src/atcommands.o \
 Livraria/Src/atmega328.o \
-Livraria/Src/atmega328analog.o \
 Livraria/Src/atmega328interrupt.o \
 Livraria/Src/atmega328mapping.o \
 Livraria/Src/atmega328timer0.o \
 Livraria/Src/atmega328timer1.o \
 Livraria/Src/atmega328timer2.o \
 Livraria/Src/atmega328twi.o \
+Livraria/Src/atmega328_analog.o \
+Livraria/Src/atmega328_irq.o \
 Livraria/Src/atmega328_usart0.o \
 Livraria/Src/atmegaeeprom.o \
 Livraria/Src/bt05atcommands.o \
@@ -99,6 +102,7 @@ Livraria/Src/function.o \
 Livraria/Src/hc05atcommands.o \
 Livraria/Src/hx711.o \
 Livraria/Src/keypad.o \
+Livraria/Src/l293d.o \
 Livraria/Src/lcd.o \
 Livraria/Src/lcd2p.o \
 Livraria/Src/lfsm.o \
@@ -114,13 +118,14 @@ OBJS_AS_ARGS +=  \
 Livraria/Src/74hc595.o \
 Livraria/Src/atcommands.o \
 Livraria/Src/atmega328.o \
-Livraria/Src/atmega328analog.o \
 Livraria/Src/atmega328interrupt.o \
 Livraria/Src/atmega328mapping.o \
 Livraria/Src/atmega328timer0.o \
 Livraria/Src/atmega328timer1.o \
 Livraria/Src/atmega328timer2.o \
 Livraria/Src/atmega328twi.o \
+Livraria/Src/atmega328_analog.o \
+Livraria/Src/atmega328_irq.o \
 Livraria/Src/atmega328_usart0.o \
 Livraria/Src/atmegaeeprom.o \
 Livraria/Src/bt05atcommands.o \
@@ -131,6 +136,7 @@ Livraria/Src/function.o \
 Livraria/Src/hc05atcommands.o \
 Livraria/Src/hx711.o \
 Livraria/Src/keypad.o \
+Livraria/Src/l293d.o \
 Livraria/Src/lcd.o \
 Livraria/Src/lcd2p.o \
 Livraria/Src/lfsm.o \
@@ -146,13 +152,14 @@ C_DEPS +=  \
 Livraria/Src/74hc595.d \
 Livraria/Src/atcommands.d \
 Livraria/Src/atmega328.d \
-Livraria/Src/atmega328analog.d \
 Livraria/Src/atmega328interrupt.d \
 Livraria/Src/atmega328mapping.d \
 Livraria/Src/atmega328timer0.d \
 Livraria/Src/atmega328timer1.d \
 Livraria/Src/atmega328timer2.d \
 Livraria/Src/atmega328twi.d \
+Livraria/Src/atmega328_analog.d \
+Livraria/Src/atmega328_irq.d \
 Livraria/Src/atmega328_usart0.d \
 Livraria/Src/atmegaeeprom.d \
 Livraria/Src/bt05atcommands.d \
@@ -163,6 +170,7 @@ Livraria/Src/function.d \
 Livraria/Src/hc05atcommands.d \
 Livraria/Src/hx711.d \
 Livraria/Src/keypad.d \
+Livraria/Src/l293d.d \
 Livraria/Src/lcd.d \
 Livraria/Src/lcd2p.d \
 Livraria/Src/lfsm.d \
@@ -178,13 +186,14 @@ C_DEPS_AS_ARGS +=  \
 Livraria/Src/74hc595.d \
 Livraria/Src/atcommands.d \
 Livraria/Src/atmega328.d \
-Livraria/Src/atmega328analog.d \
 Livraria/Src/atmega328interrupt.d \
 Livraria/Src/atmega328mapping.d \
 Livraria/Src/atmega328timer0.d \
 Livraria/Src/atmega328timer1.d \
 Livraria/Src/atmega328timer2.d \
 Livraria/Src/atmega328twi.d \
+Livraria/Src/atmega328_analog.d \
+Livraria/Src/atmega328_irq.d \
 Livraria/Src/atmega328_usart0.d \
 Livraria/Src/atmegaeeprom.d \
 Livraria/Src/bt05atcommands.d \
@@ -195,6 +204,7 @@ Livraria/Src/function.d \
 Livraria/Src/hc05atcommands.d \
 Livraria/Src/hx711.d \
 Livraria/Src/keypad.d \
+Livraria/Src/l293d.d \
 Livraria/Src/lcd.d \
 Livraria/Src/lcd2p.d \
 Livraria/Src/lfsm.d \
@@ -241,13 +251,6 @@ Livraria/Src/atmega328.o: ../Livraria/Src/atmega328.c
 	@echo Finished building: $<
 	
 
-Livraria/Src/atmega328analog.o: ../Livraria/Src/atmega328analog.c
-	@echo Building file: $<
-	@echo Invoking: XC8 C Compiler : 2.36
-	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega328P  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega328P__ -DDEBUG  -I"../Livraria/Inc"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
-	@echo Finished building: $<
-	
-
 Livraria/Src/atmega328interrupt.o: ../Livraria/Src/atmega328interrupt.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
@@ -284,6 +287,20 @@ Livraria/Src/atmega328timer2.o: ../Livraria/Src/atmega328timer2.c
 	
 
 Livraria/Src/atmega328twi.o: ../Livraria/Src/atmega328twi.c
+	@echo Building file: $<
+	@echo Invoking: XC8 C Compiler : 2.36
+	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega328P  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega328P__ -DDEBUG  -I"../Livraria/Inc"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Livraria/Src/atmega328_analog.o: ../Livraria/Src/atmega328_analog.c
+	@echo Building file: $<
+	@echo Invoking: XC8 C Compiler : 2.36
+	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega328P  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega328P__ -DDEBUG  -I"../Livraria/Inc"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Livraria/Src/atmega328_irq.o: ../Livraria/Src/atmega328_irq.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega328P  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega328P__ -DDEBUG  -I"../Livraria/Inc"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
@@ -354,6 +371,13 @@ Livraria/Src/hx711.o: ../Livraria/Src/hx711.c
 	
 
 Livraria/Src/keypad.o: ../Livraria/Src/keypad.c
+	@echo Building file: $<
+	@echo Invoking: XC8 C Compiler : 2.36
+	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega328P  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega328P__ -DDEBUG  -I"../Livraria/Inc"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Livraria/Src/l293d.o: ../Livraria/Src/l293d.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega328P  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega328P__ -DDEBUG  -I"../Livraria/Inc"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

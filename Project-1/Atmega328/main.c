@@ -85,6 +85,7 @@ char LCDline1[18];
 char test[18];
 /*** File Header ***/
 void PORTINIT(void);
+void TIMER1_COMPA_ISR(void);
 void exponencial(double* target, double rate);
 
 /*** File Procedure & Function ***/
@@ -124,6 +125,7 @@ button = explode_enable();
 disp = explode_enable();
 
 tc1_enable(4, 2);
+irq()->timer->timer1->compa = TIMER1_COMPA_ISR;
 tc1()->start(1024);
 tc1()->compareA(0x1AFF);
 
@@ -145,9 +147,9 @@ for (window = 0, menu = 1; TRUE; )
 	if(!window){ // Loop preamble
 		lcd02p()->reboot();
 		
-		input = ( gpioc_reg()->pin.var & 0xF0 ) | get_reg_block( gpiob_reg()->pin.var, 4, 4 );
+		input = ( dev()->gpioc->pin.var & 0xF0 ) | get_reg_block( dev()->gpiob->pin.var, 4, 4 );
 		button.update(&button.par, input);
-		disp.update(&disp.par, gpiod_reg()->pin.var);
+		disp.update(&disp.par, dev()->gpiod->pin.var);
 		
 		// uart capture
 		uartreceive = usart0_messageprint( usart0(), uartrcv, uartmsg, "\r\n");
@@ -281,12 +283,12 @@ for (window = 0, menu = 1; TRUE; )
 /*** Procedure and Function Definitions ***/
 void PORTINIT(void)
 {
-	write_reg_block(&gpiob_reg()->ddr.var,2,4,0);
-	write_reg_block(&gpiob_reg()->port.var,2,4,3);
-	write_reg_block(&gpioc_reg()->ddr.var,2,4,0);
-	write_reg_block(&gpioc_reg()->port.var,2,4,3);
-	write_reg_block(&gpiod_reg()->ddr.var,2,2,0);
-	write_reg_block(&gpiod_reg()->port.var,2,2,3);
+	write_reg_block(&dev()->gpiob->ddr.var,2,4,0);
+	write_reg_block(&dev()->gpiob->port.var,2,4,3);
+	write_reg_block(&dev()->gpioc->ddr.var,2,4,0);
+	write_reg_block(&dev()->gpioc->port.var,2,4,3);
+	write_reg_block(&dev()->gpiod->ddr.var,2,2,0);
+	write_reg_block(&dev()->gpiod->port.var,2,2,3);
 }
 void exponencial(double* target, double rate) // *target = rate ^ t -> t is interrupt timer therefore rate > 0
 {
@@ -304,7 +306,7 @@ void exponencial(double* target, double rate) // *target = rate ^ t -> t is inte
 
 /*** File Interrupt ***/
 // ISR(TIMER1_OVF_vect)
-ISR(TIMER1_COMPA_vect)
+void TIMER1_COMPA_ISR(void)
 {
 	exponencial(&d,-1.2718);
 	switch(j){

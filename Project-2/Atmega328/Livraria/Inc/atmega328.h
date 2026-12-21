@@ -3,7 +3,7 @@
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega328 by ETT ET-BASE
-Update:   23092025
+Update:   13012026
 ************************************************************************/
 #ifndef _ATMEGA328_H_
 	#define _ATMEGA328_H_
@@ -15,15 +15,14 @@ Update:   23092025
 
 /*** Library ***/
 #include <avr/io.h>
+#include "atmega328_instance.h"
+#include "atmega328_irq.h"
 #include <avr/boot.h>
 #include <avr/fuse.h>
 #include <avr/eeprom.h>
 #include <avr/pgmspace.h>
-#include <avr/interrupt.h>
 #include <util/atomic.h>
 #include <util/delay.h>
-
-#include "atmega328_instance.h"
 
 /*** Constant & Macro ***/
 #define ZERO 0
@@ -48,14 +47,15 @@ Update:   23092025
 typedef struct {
 	//		Second Layer
 	Atmega328GPWR_TypeDef* const gpwr;
+	Atmega328GPIAR_TypeDef* const gpiar;
 	Atmega328AnalogComparator_TypeDef* const ac;
 	Atmega328AnalogToDigitalConverter_TypeDef* const adc;
 	Atmega328CPURegister_TypeDef* const cpu;
 	Atmega328Eeprom_TypeDef* const eeprom;
 	Atmega328ExternalInterrupt_TypeDef* const exint;
-	Atmega328PORTB_TypeDef* const portb;
-	Atmega328PORTC_TypeDef* const portc;
-	Atmega328PORTD_TypeDef* const portd;
+	Atmega328PORTB_TypeDef* const gpiob;
+	Atmega328PORTC_TypeDef* const gpioc;
+	Atmega328PORTD_TypeDef* const gpiod;
 	Atmega328SerialPeripherialInterface_TypeDef* const spi;
 	Atmega328TimerCounter1_TypeDef* const tc1;
 	Atmega328TimerCounter0_TypeDef* const tc0;
@@ -67,99 +67,6 @@ typedef struct {
 
 /*** Global Header ***/
 dev_atmega328* dev(void);
-
-/*****************************/
-/**** MAIN HARDWARE LAYER ****/
-/*****************************/
-// GPWR
-Atmega328GPWR_TypeDef* gpwr_reg(void);
-
-// I/O Port (PORTB)
-Atmega328PORTB_TypeDef* gpiob_reg(void);
-
-// I/O Port (PORTC)
-Atmega328PORTC_TypeDef* gpioc_reg(void);
-
-// I/O Port (PORTD)
-Atmega328PORTD_TypeDef* gpiod_reg(void);
-
-// Timer/Counter 0, 1 and 2 Interrupt Flag
-Atmega328TimerInterruptFlag_TypeDef* tc_iflag_reg(void);
-
-// External Interrupts Flag (EXINT)
-Atmega328ExternalInterruptFlag_TypeDef* exint_iflag_reg(void);
-
-// External Interrupts Mask (EXINT)
-Atmega328ExternalInterruptMask_TypeDef* exint_imask_reg(void);
-
-// CPU Register Gpio0 (CPU)
-Atmega328CpuGeneralPurposeIoRegister0_TypeDef* cpu_gpio0_reg(void);
-
-// EEPROM (EEPROM)
-Atmega328Eeprom_TypeDef* eeprom_reg(void);
-
-// TIMER General Control
-Atmega328TimerGeneralControlRegister_TypeDef* tc_gcontrol_reg(void);
-
-// Timer/Counter, 8-bit A sync (TC0)
-Atmega328TimerCounter0_TypeDef* tc0_reg(void);
-
-// Timer/Counter, 8-bit A sync Compare (TC0)
-Atmega328TimerCompareRegister0_TypeDef* tc0_compare_reg(void);
-
-// CPU Register Gpio1 (CPU)
-Atmega328CpuGeneralPurposeIoRegister1_TypeDef* cpu_gpio1_reg(void);
-
-// CPU Register Gpio012 (CPU)
-Atmega328CpuGeneralPurposeIoRegister_TypeDef* cpu_gpio012_reg(void);
-
-// CPU Register Gpio2 (CPU)
-Atmega328CpuGeneralPurposeIoRegister2_TypeDef* cpu_gpio2_reg(void);
-
-// Serial Peripheral Interface (SPI)
-Atmega328SerialPeripherialInterface_TypeDef* spi_reg(void);
-
-// Analog Comparator (AC)
-Atmega328AnalogComparator_TypeDef* ac_reg(void);
-
-// Watchdog Timer (WDT)
-Atmega328WatchdogTimer_TypeDef* wdt_reg(void);
-
-// CPU Register (CPU)
-Atmega328CPURegister_TypeDef* cpu_reg(void);
-
-// External Interrupt (EXINT)
-Atmega328ExternalInterrupt_TypeDef* exint_reg(void);
-
-// External Interrupt Pin Change Mask (EXINT)
-Atmega328ExternalInterruptPinChangeMask_TypeDef* exint_pcmask_reg(void);
-
-// Timer/Counter 0, 1 and 2 Interrupt Mask
-Atmega328TimerInterruptMask_TypeDef* tc_imask_reg(void);
-
-// Analog to Digital Converter (ADC)
-Atmega328AnalogToDigitalConverter_TypeDef* adc_reg(void);
-
-// Analog Comparator Did (AC)
-Atmega328AnalogComparatorDid_TypeDef* ac_did_reg(void);
-
-// Timer/Counter, 16-bit (TC1)
-Atmega328TimerCounter1_TypeDef* tc1_reg(void);
-
-// Timer/Counter, 16-bit Compare (TC1)
-Atmega328TimerCompareRegister1_TypeDef* tc1_compare_reg(void);
-
-// Timer/Counter, 8-bit (TC2)
-Atmega328TimerCounter2_TypeDef* tc2_reg(void);
-
-// Timer/Counter, 8-bit Compare (TC2)
-Atmega328TimerCompareRegister2_TypeDef* tc2_compare_reg(void);
-
-// Two Wire Serial Interface (TWI)
-Atmega328TwoWireSerialInterface_TypeDef* twi_reg(void);
-
-// USART (USART0)
-Atmega328Usart0_TypeDef* usart0_reg(void);
 
 /*********************************************************************/
 /*************** Procedure and Function declaration ******************/

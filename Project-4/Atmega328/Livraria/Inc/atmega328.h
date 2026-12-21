@@ -15,15 +15,14 @@ Update:   13012026
 
 /*** Library ***/
 #include <avr/io.h>
+#include "atmega328_instance.h"
+#include "atmega328_irq.h"
 #include <avr/boot.h>
 #include <avr/fuse.h>
 #include <avr/eeprom.h>
 #include <avr/pgmspace.h>
-#include <avr/interrupt.h>
 #include <util/atomic.h>
 #include <util/delay.h>
-
-#include "atmega328_instance.h"
 
 /*** Constant & Macro ***/
 #define ZERO 0

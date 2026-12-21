@@ -35,7 +35,7 @@ Update:   01/01/2024
 /*********************************************************/
 // MODULES
 #ifdef _ANALOG_MODULE_
-	#include "atmega328analog.h"
+	#include "atmega328_analog.h"
 //#else
 //	#warning "NO ANALOG MODULE"
 #endif

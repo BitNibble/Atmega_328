@@ -35,7 +35,7 @@ Update:   01/01/2024
 /*********************************************************/
 // MODULES
 #ifdef _ANALOG_MODULE_
-	#include "atmega328analog.h"
+	#include "atmega328_analog.h"
 //#else
 //	#warning "NO ANALOG MODULE"
 #endif
@@ -88,7 +88,6 @@ typedef struct {
 	Atmega328GPWR_TypeDef* gpwr_reg;
 	/***AC***/
 	Atmega328AnalogComparator_TypeDef* ac_reg;
-	Atmega328AnalogComparatorDid_TypeDef* ac_did_reg;
 	/***ADC***/
 	Atmega328AnalogToDigitalConverter_TypeDef* adc_reg;
 	#ifdef _ANALOG_MODULE_
@@ -97,7 +96,6 @@ typedef struct {
 	#endif
 	/***CPU***/
 	Atmega328CPURegister_TypeDef* cpu_reg;
-	Atmega328CpuGeneralPurposeIoRegister_TypeDef* cpu_gpio012_reg;
 	/***EEPROM***/
 	Atmega328Eeprom_TypeDef* eeprom_reg;
 	#ifdef _EEPROM_MODULE_
@@ -106,9 +104,6 @@ typedef struct {
 	#endif
 	/***EXINT***/
 	Atmega328ExternalInterrupt_TypeDef* exint_reg;
-	Atmega328ExternalInterruptFlag_TypeDef* exint_iflag_reg;
-	Atmega328ExternalInterruptMask_TypeDef* exint_imask_reg;
-	Atmega328ExternalInterruptPinChangeMask_TypeDef* exint_pcmask_reg;
 	#ifdef _INTERRUPT_MODULE_
 		EXINT0 (*exint_enable)(void);
 		EXINT0* exint;
@@ -127,30 +122,18 @@ typedef struct {
 	#endif
 	/***TC1***/
 	Atmega328TimerCounter1_TypeDef* tc1_reg;
-	Atmega328TimerGeneralControlRegister_TypeDef* tc1_gcontrol_reg;
-	Atmega328TimerInterruptFlag_TypeDef* tc1_iflag_reg;
-	Atmega328TimerInterruptMask_TypeDef* tc1_imask_reg;
-	Atmega328TimerCompareRegister1_TypeDef* tc1_compare_reg;
 	#ifdef _TIMER1_MODULE_
 		TC1 (*tc1_enable)(unsigned char wavegenmode, unsigned char interrupt);
 		TC1* tc1;
 	#endif
 	/***TC0***/
 	Atmega328TimerCounter0_TypeDef* tc0_reg;
-	Atmega328TimerGeneralControlRegister_TypeDef* tc0_gcontrol_reg;
-	Atmega328TimerInterruptFlag_TypeDef* tc0_iflag_reg;
-	Atmega328TimerInterruptMask_TypeDef* tc0_imask_reg;
-	Atmega328TimerCompareRegister0_TypeDef* tc0_compare_reg;
 	#ifdef _TIMER0_MODULE_
 		TC0 (*tc0_enable)( unsigned char wavegenmode, unsigned char interrupt );
 		TC0* tc0;
 	#endif
 	/***TC2***/
 	Atmega328TimerCounter2_TypeDef* tc2_reg;
-	Atmega328TimerGeneralControlRegister_TypeDef* tc2_gcontrol_reg;
-	Atmega328TimerInterruptFlag_TypeDef* tc2_iflag_reg;
-	Atmega328TimerInterruptMask_TypeDef* tc2_imask_reg;
-	Atmega328TimerCompareRegister2_TypeDef* tc2_compare_reg;
 	#ifdef _TIMER2_MODULE_
 		TC2 (*tc2_enable)(unsigned char wavegenmode, unsigned char interrupt);
 		TC2* tc2;
