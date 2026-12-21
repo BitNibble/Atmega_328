@@ -11,6 +11,14 @@ Update:   13012026
 /*** Library ***/
 #include "atmega328_register.h"
 
+#define ZERO 0
+#define ONE 1
+#define TWO 2
+#define NIBBLE_BITS 4
+#define BYTE_BITS 8
+#define DBYTE_BITS 16
+#define WORD_BITS 32
+
 /*****************************/
 /**** SECOND HARDWARE LAYER ****/
 /*****************************/
@@ -45,9 +53,9 @@ typedef volatile struct {
 } Atmega328GPWR_TypeDef;
 
 typedef volatile struct {
-	U_word X; // 0x1A 0x1B
-	U_word Y; // 0x1C 0x1D
-	U_word Z; // 0x1E 0x1F
+	U_dbyte X; // 0x1A 0x1B
+	U_dbyte Y; // 0x1C 0x1D
+	U_dbyte Z; // 0x1E 0x1F
 } Atmega328GPIAR_TypeDef;
 
 // Analog Comparator (AC)
@@ -59,7 +67,7 @@ typedef volatile struct {
 
 // Analog to Digital Converter (ADC)
 typedef volatile struct {
-	U_word adc; // 0x78 0x79
+	U_dbyte adc; // 0x78 0x79
 	ADCSRA_Type adcsra; // 0x7A
 	ADCSRB_Type adcsrb; // 0x7B
 	ADMUX_Type admux; // 0x7C
@@ -80,7 +88,7 @@ typedef volatile struct {
 	uint8_t fill2; // (0x57 - 0x55) - 1
 	SPMCSR_Type spmcsr; // 0x57
 	uint8_t fill3[5]; // (0x5D - 0x57) - 1
-	U_word sp; // 0x5D 0x5E
+	U_dbyte sp; // 0x5D 0x5E
 	SREG_Type sreg; // 0x5F
 	uint8_t fill4; // (0x61 - 0x5F) - 1
 	CLKPR_Type clkpr; // 0x61
@@ -94,7 +102,7 @@ typedef volatile struct {
 typedef volatile struct {
 	EECR_Type eecr; // 0x3F
 	U_byte eedr; // 0x40
-	U_word eear; // 0x41 0x42
+	U_dbyte eear; // 0x41 0x42
 } Atmega328Eeprom_TypeDef;
 
 // External Interrupt (EXINT)
@@ -151,10 +159,10 @@ typedef volatile struct {
 	TCCR1B_Type tccr1b; // 0x81
 	TCCR1C_Type tccr1c; // 0x82
 	uint8_t fill3; // (0x84 - 0x82) - 1
-	U_word tcnt1; // 0x84 0x85
-	U_word icr1; // 0x86 0x87
-	U_word ocr1a; // 0x88 0x89
-	U_word ocr1b; // 0x8A 0x8B
+	U_dbyte tcnt1; // 0x84 0x85
+	U_dbyte icr1; // 0x86 0x87
+	U_dbyte ocr1a; // 0x88 0x89
+	U_dbyte ocr1b; // 0x8A 0x8B
 } Atmega328TimerCounter1_TypeDef;
 
 // Timer/Counter, 8-bit A sync (TC0)
@@ -204,7 +212,7 @@ typedef volatile struct {
 	UCSR0B_Type ucsr0b; // 0xC1
 	UCSR0C_Type ucsr0c; // 0xC2
 	uint8_t fill0; // (0xC4 - 0xC2) - 1
-	U_word ubrr0; // 0xC4 0xC5
+	U_dbyte ubrr0; // 0xC4 0xC5
 	U_byte udr0; // 0xC6
 } Atmega328Usart0_TypeDef;
 

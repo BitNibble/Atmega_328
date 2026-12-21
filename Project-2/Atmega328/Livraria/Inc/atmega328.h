@@ -25,14 +25,6 @@ Update:   13012026
 #include <util/delay.h>
 
 /*** Constant & Macro ***/
-#define ZERO 0
-#define ONE 1
-#define TWO 2
-#define NIBBLE_BITS 4
-#define BYTE_BITS 8
-#define WORD_BITS 16
-#define DWORD_BITS 32
-#define QWORD_BITS 64
 #define SRAMSTART 0x0100
 #define SRAMEND 0x08FF
 // Macros for common operations
@@ -71,10 +63,10 @@ dev_atmega328* dev(void);
 /*********************************************************************/
 /*************** Procedure and Function declaration ******************/
 /*********************************************************************/
-uint16_t readhlbyte(U_word reg);
-uint16_t readlhbyte(U_word reg);
-U_word writehlbyte(uint16_t val);
-U_word writelhbyte(uint16_t val);
+uint16_t readhlbyte(U_dbyte reg);
+uint16_t readlhbyte(U_dbyte reg);
+U_dbyte writehlbyte(uint16_t val);
+U_dbyte writelhbyte(uint16_t val);
 uint16_t swapbyte(uint16_t num);
 uint16_t BAUDRATEnormal(uint32_t BAUD);
 uint16_t BAUDRATEdouble(uint32_t BAUD);

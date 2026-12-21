@@ -42,7 +42,7 @@ void PCF8575_writehbits(pcf8575_parameter *par, uint16_t hbits, uint8_t state)
 
 uint16_t PCF8575_readhbits(pcf8575_parameter *par, uint16_t hbits)
 {
-	U_word data;
+	U_dbyte data;
 	par->twi.start();
 	par->twi.connect(par->pcf8575_id, TWI_READ);
 	data.par.l = par->twi.master_read(TWI_ACK);

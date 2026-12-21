@@ -43,22 +43,22 @@ dev_atmega328* dev(void){ return (dev_atmega328*) &atmega328_setup; }
 /*********************************************************************/
 /**************** Procedure and Function definition ******************/
 /*********************************************************************/
-uint16_t readhlbyte(U_word reg)
+uint16_t readhlbyte(U_dbyte reg)
 {
 	return (reg.par.h << 8) | reg.par.l;
 }
-uint16_t readlhbyte(U_word reg)
+uint16_t readlhbyte(U_dbyte reg)
 {
 	return (reg.par.l << 8) | reg.par.h;
 }
-U_word writehlbyte(uint16_t val)
+U_dbyte writehlbyte(uint16_t val)
 {
-	U_word reg; reg.par.h = (val >> 8); reg.par.l = val;
+	U_dbyte reg; reg.par.h = (val >> 8); reg.par.l = val;
 	return reg;
 }
-U_word writelhbyte(uint16_t val)
+U_dbyte writelhbyte(uint16_t val)
 {
-	U_word reg; reg.par.l = (val >> 8); reg.par.h = val;
+	U_dbyte reg; reg.par.l = (val >> 8); reg.par.h = val;
 	return reg;
 }
 uint16_t SwapByte(uint16_t num)
