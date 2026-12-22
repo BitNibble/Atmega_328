@@ -2,67 +2,67 @@
 # Automatically-generated file. Do not edit or delete the file
 ################################################################################
 
-Livraria\Src\74hc595.c
+Biblioteca\74hc595.c
 
-Livraria\Src\atcommands.c
+Biblioteca\atcommands.c
 
-Livraria\Src\atmega328.c
+Biblioteca\atmega328.c
 
-Livraria\Src\atmega328interrupt.c
+Biblioteca\atmega328_analog.c
 
-Livraria\Src\atmega328mapping.c
+Biblioteca\atmega328_interrupt.c
 
-Livraria\Src\atmega328timer0.c
+Biblioteca\atmega328_irq.c
 
-Livraria\Src\atmega328timer1.c
+Biblioteca\atmega328_mapping.c
 
-Livraria\Src\atmega328timer2.c
+Biblioteca\atmega328_timer0.c
 
-Livraria\Src\atmega328twi.c
+Biblioteca\atmega328_timer1.c
 
-Livraria\Src\atmega328_analog.c
+Biblioteca\atmega328_timer2.c
 
-Livraria\Src\atmega328_irq.c
+Biblioteca\atmega328_twi.c
 
-Livraria\Src\atmega328_usart0.c
+Biblioteca\atmega328_usart0.c
 
-Livraria\Src\atmegaeeprom.c
+Biblioteca\atmega_eeprom.c
 
-Livraria\Src\bt05atcommands.c
+Biblioteca\bt05_atcommands.c
 
-Livraria\Src\buffer.c
+Biblioteca\buffer.c
 
-Livraria\Src\clock.c
+Biblioteca\clock.c
 
-Livraria\Src\explode.c
+Biblioteca\explode.c
 
-Livraria\Src\function.c
+Biblioteca\function.c
 
-Livraria\Src\hc05atcommands.c
+Biblioteca\hc05_atcommands.c
 
-Livraria\Src\hx711.c
+Biblioteca\hx711.c
 
-Livraria\Src\keypad.c
+Biblioteca\keypad.c
 
-Livraria\Src\l293d.c
+Biblioteca\l293d.c
 
-Livraria\Src\lcd.c
+Biblioteca\lcd.c
 
-Livraria\Src\lcd2p.c
+Biblioteca\lcd2p.c
 
-Livraria\Src\lfsm.c
+Biblioteca\lfsm.c
 
-Livraria\Src\mm74c923.c
+Biblioteca\mm74c923.c
 
-Livraria\Src\pcf8563rtc.c
+Biblioteca\pcf8563_rtc.c
 
-Livraria\Src\pcf8575.c
+Biblioteca\pcf8575.c
 
-Livraria\Src\rotenc.c
+Biblioteca\rotenc.c
 
-Livraria\Src\watch.c
+Biblioteca\watch.c
 
-Livraria\Src\znpid.c
+Biblioteca\znpid.c
 
 main.c
 

@@ -5,7 +5,6 @@ License:  GNU General Public License
 Hardware: ATmega328 / ATmega328P
 *******************************************************************************/
 #include "atmega328_irq.h"
-#include <avr/interrupt.h>
 
 /*-------------------------------------------------------------
     EXTERNAL INTERRUPTS

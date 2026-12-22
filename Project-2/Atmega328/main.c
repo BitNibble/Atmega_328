@@ -22,7 +22,7 @@ Created:  20/04/2023 14:00:00
 #include "atmega328.h"
 #include "function.h"
 #include "lcd2p.h"
-#include "pcf8563rtc.h"
+#include "pcf8563_rtc.h"
 
 #define TRUE 1
 #define ZERO 0

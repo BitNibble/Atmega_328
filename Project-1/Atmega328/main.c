@@ -36,13 +36,13 @@ Update:   22/01/2024
  ********************************************************************/
 #define F_CPU 8000000UL
 /******/
-#include "atmega328timer1.h"
+#include "atmega328_timer1.h"
 #include "atmega328_usart0.h"
 #include "function.h"
 #include "lcd2p.h"
 #include "74hc595.h"
 #include "explode.h"
-#include "bt05atcommands.h"
+#include "bt05_atcommands.h"
 #include <stdlib.h>
 #include <string.h>
 //#include <stdarg.h>

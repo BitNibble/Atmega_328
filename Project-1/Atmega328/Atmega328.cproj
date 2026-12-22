@@ -97,224 +97,229 @@
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <ToolchainSettings>
       <com.microchip.xc8>
-        <com.microchip.xc8.compiler.general.ChangeDefaultCharTypeUnsigned>True</com.microchip.xc8.compiler.general.ChangeDefaultCharTypeUnsigned>
-        <com.microchip.xc8.compiler.general.ChangeDefaultBitFieldUnsigned>True</com.microchip.xc8.compiler.general.ChangeDefaultBitFieldUnsigned>
-        <com.microchip.xc8.compiler.symbols.DefSymbols>
-          <ListValues>
-            <Value>(%24DeviceMacro)</Value>
-            <Value>DEBUG</Value>
-          </ListValues>
-        </com.microchip.xc8.compiler.symbols.DefSymbols>
-        <com.microchip.xc8.compiler.directories.IncludePaths>
-          <ListValues>
-            <Value>../Livraria/Inc</Value>
-          </ListValues>
-        </com.microchip.xc8.compiler.directories.IncludePaths>
-        <com.microchip.xc8.compiler.optimization.level>Optimize debugging experience (-Og)</com.microchip.xc8.compiler.optimization.level>
-        <com.microchip.xc8.compiler.optimization.PackStructureMembers>True</com.microchip.xc8.compiler.optimization.PackStructureMembers>
-        <com.microchip.xc8.compiler.optimization.AllocateBytesNeededForEnum>True</com.microchip.xc8.compiler.optimization.AllocateBytesNeededForEnum>
-        <com.microchip.xc8.compiler.optimization.DebugLevel>Default (-g2)</com.microchip.xc8.compiler.optimization.DebugLevel>
-        <com.microchip.xc8.compiler.warnings.AllWarnings>True</com.microchip.xc8.compiler.warnings.AllWarnings>
-        <com.microchip.xc8.linker.libraries.Libraries>
-          <ListValues>
-            <Value>libm</Value>
-          </ListValues>
-        </com.microchip.xc8.linker.libraries.Libraries>
-        <com.microchip.xc8.assembler.debugging.DebugLevel>Default (-Wa,-g)</com.microchip.xc8.assembler.debugging.DebugLevel>
-      </com.microchip.xc8>
+  <com.microchip.xc8.common.outputfiles.hex>True</com.microchip.xc8.common.outputfiles.hex>
+  <com.microchip.xc8.common.outputfiles.eep>False</com.microchip.xc8.common.outputfiles.eep>
+  <com.microchip.xc8.common.outputfiles.usersignatures>False</com.microchip.xc8.common.outputfiles.usersignatures>
+  <com.microchip.xc8.common.outputfiles.lss>False</com.microchip.xc8.common.outputfiles.lss>
+  <com.microchip.xc8.compiler.general.ChangeDefaultCharTypeUnsigned>True</com.microchip.xc8.compiler.general.ChangeDefaultCharTypeUnsigned>
+  <com.microchip.xc8.compiler.general.ChangeDefaultBitFieldUnsigned>True</com.microchip.xc8.compiler.general.ChangeDefaultBitFieldUnsigned>
+  <com.microchip.xc8.compiler.symbols.DefSymbols>
+    <ListValues>
+      <Value>(%24DeviceMacro)</Value>
+      <Value>DEBUG</Value>
+    </ListValues>
+  </com.microchip.xc8.compiler.symbols.DefSymbols>
+  <com.microchip.xc8.compiler.directories.IncludePaths>
+    <ListValues>
+      <Value>../Biblioteca</Value>
+    </ListValues>
+  </com.microchip.xc8.compiler.directories.IncludePaths>
+  <com.microchip.xc8.compiler.optimization.level>Optimize debugging experience (-Og)</com.microchip.xc8.compiler.optimization.level>
+  <com.microchip.xc8.compiler.optimization.PackStructureMembers>True</com.microchip.xc8.compiler.optimization.PackStructureMembers>
+  <com.microchip.xc8.compiler.optimization.AllocateBytesNeededForEnum>True</com.microchip.xc8.compiler.optimization.AllocateBytesNeededForEnum>
+  <com.microchip.xc8.compiler.optimization.DebugLevel>Default (-g2)</com.microchip.xc8.compiler.optimization.DebugLevel>
+  <com.microchip.xc8.compiler.warnings.AllWarnings>True</com.microchip.xc8.compiler.warnings.AllWarnings>
+  <com.microchip.xc8.linker.general.GenerateMAPFile>False</com.microchip.xc8.linker.general.GenerateMAPFile>
+  <com.microchip.xc8.linker.libraries.Libraries>
+    <ListValues>
+      <Value>libm</Value>
+    </ListValues>
+  </com.microchip.xc8.linker.libraries.Libraries>
+  <com.microchip.xc8.assembler.debugging.DebugLevel>Default (-Wa,-g)</com.microchip.xc8.assembler.debugging.DebugLevel>
+</com.microchip.xc8>
     </ToolchainSettings>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Livraria\Inc\74hc595.h">
+    <Compile Include="Biblioteca\74hc595.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atcommands.h">
+    <Compile Include="Biblioteca\74hc595.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328.h">
+    <Compile Include="Biblioteca\atcommands.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328interrupt.h">
+    <Compile Include="Biblioteca\atcommands.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328mapping.h">
+    <Compile Include="Biblioteca\atmega328.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328timer0.h">
+    <Compile Include="Biblioteca\atmega328.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328timer1.h">
+    <Compile Include="Biblioteca\atmega328_analog.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328timer2.h">
+    <Compile Include="Biblioteca\atmega328_analog.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328twi.h">
+    <Compile Include="Biblioteca\atmega328_instance.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328_analog.h">
+    <Compile Include="Biblioteca\atmega328_interrupt.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328_instance.h">
+    <Compile Include="Biblioteca\atmega328_interrupt.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328_irq.h">
+    <Compile Include="Biblioteca\atmega328_irq.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328_register.h">
+    <Compile Include="Biblioteca\atmega328_irq.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega328_usart0.h">
+    <Compile Include="Biblioteca\atmega328_mapping.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmegaeeprom.h">
+    <Compile Include="Biblioteca\atmega328_mapping.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\bt05atcommands.h">
+    <Compile Include="Biblioteca\atmega328_register.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\buffer.h">
+    <Compile Include="Biblioteca\atmega328_timer0.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\clock.h">
+    <Compile Include="Biblioteca\atmega328_timer0.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\explode.h">
+    <Compile Include="Biblioteca\atmega328_timer1.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\function.h">
+    <Compile Include="Biblioteca\atmega328_timer1.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\hc05atcommands.h">
+    <Compile Include="Biblioteca\atmega328_timer2.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\hx711.h">
+    <Compile Include="Biblioteca\atmega328_timer2.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\keypad.h">
+    <Compile Include="Biblioteca\atmega328_twi.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\l293d.h">
+    <Compile Include="Biblioteca\atmega328_twi.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\lcd.h">
+    <Compile Include="Biblioteca\atmega328_usart0.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\lcd2p.h">
+    <Compile Include="Biblioteca\atmega328_usart0.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\lfsm.h">
+    <Compile Include="Biblioteca\atmega_eeprom.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\mm74c923.h">
+    <Compile Include="Biblioteca\atmega_eeprom.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\pcf8563rtc.h">
+    <Compile Include="Biblioteca\bt05_atcommands.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\pcf8575.h">
+    <Compile Include="Biblioteca\bt05_atcommands.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\rotenc.h">
+    <Compile Include="Biblioteca\buffer.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\watch.h">
+    <Compile Include="Biblioteca\buffer.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\znpid.h">
+    <Compile Include="Biblioteca\clock.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\74hc595.c">
+    <Compile Include="Biblioteca\clock.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atcommands.c">
+    <Compile Include="Biblioteca\explode.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega328.c">
+    <Compile Include="Biblioteca\explode.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega328interrupt.c">
+    <Compile Include="Biblioteca\function.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega328mapping.c">
+    <Compile Include="Biblioteca\function.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega328timer0.c">
+    <Compile Include="Biblioteca\hc05_atcommands.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega328timer1.c">
+    <Compile Include="Biblioteca\hc05_atcommands.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega328timer2.c">
+    <Compile Include="Biblioteca\hx711.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega328twi.c">
+    <Compile Include="Biblioteca\hx711.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega328_analog.c">
+    <Compile Include="Biblioteca\keypad.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega328_irq.c">
+    <Compile Include="Biblioteca\keypad.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega328_usart0.c">
+    <Compile Include="Biblioteca\l293d.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmegaeeprom.c">
+    <Compile Include="Biblioteca\l293d.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\bt05atcommands.c">
+    <Compile Include="Biblioteca\lcd.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\buffer.c">
+    <Compile Include="Biblioteca\lcd.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\clock.c">
+    <Compile Include="Biblioteca\lcd2p.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\explode.c">
+    <Compile Include="Biblioteca\lcd2p.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\function.c">
+    <Compile Include="Biblioteca\lfsm.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\hc05atcommands.c">
+    <Compile Include="Biblioteca\lfsm.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\hx711.c">
+    <Compile Include="Biblioteca\mm74c923.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\keypad.c">
+    <Compile Include="Biblioteca\mm74c923.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\l293d.c">
+    <Compile Include="Biblioteca\pcf8563_rtc.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\lcd.c">
+    <Compile Include="Biblioteca\pcf8563_rtc.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\lcd2p.c">
+    <Compile Include="Biblioteca\pcf8575.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\lfsm.c">
+    <Compile Include="Biblioteca\pcf8575.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\mm74c923.c">
+    <Compile Include="Biblioteca\rotenc.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\pcf8563rtc.c">
+    <Compile Include="Biblioteca\rotenc.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\pcf8575.c">
+    <Compile Include="Biblioteca\watch.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\rotenc.c">
+    <Compile Include="Biblioteca\watch.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\watch.c">
+    <Compile Include="Biblioteca\znpid.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\znpid.c">
+    <Compile Include="Biblioteca\znpid.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="main.c">
@@ -322,9 +327,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Livraria" />
-    <Folder Include="Livraria\Inc" />
-    <Folder Include="Livraria\Src" />
+    <Folder Include="Biblioteca" />
   </ItemGroup>
   <Import Project="$(AVRSTUDIO_EXE_PATH)\\Vs\\Compiler.targets" />
 </Project>
