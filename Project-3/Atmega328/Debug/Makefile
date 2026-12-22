@@ -40,8 +40,8 @@ SUBDIRS :=  \
 C_SRCS +=  \
 ../Biblioteca/74hc595.c \
 ../Biblioteca/atcommands.c \
-../Biblioteca/atmega328.c \
 ../Biblioteca/atmega328_analog.c \
+../Biblioteca/atmega328_dev.c \
 ../Biblioteca/atmega328_interrupt.c \
 ../Biblioteca/atmega328_irq.c \
 ../Biblioteca/atmega328_mapping.c \
@@ -50,6 +50,7 @@ C_SRCS +=  \
 ../Biblioteca/atmega328_timer2.c \
 ../Biblioteca/atmega328_twi.c \
 ../Biblioteca/atmega328_usart0.c \
+../Biblioteca/atmega328_utils.c \
 ../Biblioteca/atmega_eeprom.c \
 ../Biblioteca/bt05_atcommands.c \
 ../Biblioteca/buffer.c \
@@ -81,8 +82,8 @@ ASM_SRCS +=
 OBJS +=  \
 Biblioteca/74hc595.o \
 Biblioteca/atcommands.o \
-Biblioteca/atmega328.o \
 Biblioteca/atmega328_analog.o \
+Biblioteca/atmega328_dev.o \
 Biblioteca/atmega328_interrupt.o \
 Biblioteca/atmega328_irq.o \
 Biblioteca/atmega328_mapping.o \
@@ -91,6 +92,7 @@ Biblioteca/atmega328_timer1.o \
 Biblioteca/atmega328_timer2.o \
 Biblioteca/atmega328_twi.o \
 Biblioteca/atmega328_usart0.o \
+Biblioteca/atmega328_utils.o \
 Biblioteca/atmega_eeprom.o \
 Biblioteca/bt05_atcommands.o \
 Biblioteca/buffer.o \
@@ -115,8 +117,8 @@ main.o
 OBJS_AS_ARGS +=  \
 Biblioteca/74hc595.o \
 Biblioteca/atcommands.o \
-Biblioteca/atmega328.o \
 Biblioteca/atmega328_analog.o \
+Biblioteca/atmega328_dev.o \
 Biblioteca/atmega328_interrupt.o \
 Biblioteca/atmega328_irq.o \
 Biblioteca/atmega328_mapping.o \
@@ -125,6 +127,7 @@ Biblioteca/atmega328_timer1.o \
 Biblioteca/atmega328_timer2.o \
 Biblioteca/atmega328_twi.o \
 Biblioteca/atmega328_usart0.o \
+Biblioteca/atmega328_utils.o \
 Biblioteca/atmega_eeprom.o \
 Biblioteca/bt05_atcommands.o \
 Biblioteca/buffer.o \
@@ -149,8 +152,8 @@ main.o
 C_DEPS +=  \
 Biblioteca/74hc595.d \
 Biblioteca/atcommands.d \
-Biblioteca/atmega328.d \
 Biblioteca/atmega328_analog.d \
+Biblioteca/atmega328_dev.d \
 Biblioteca/atmega328_interrupt.d \
 Biblioteca/atmega328_irq.d \
 Biblioteca/atmega328_mapping.d \
@@ -159,6 +162,7 @@ Biblioteca/atmega328_timer1.d \
 Biblioteca/atmega328_timer2.d \
 Biblioteca/atmega328_twi.d \
 Biblioteca/atmega328_usart0.d \
+Biblioteca/atmega328_utils.d \
 Biblioteca/atmega_eeprom.d \
 Biblioteca/bt05_atcommands.d \
 Biblioteca/buffer.d \
@@ -183,8 +187,8 @@ main.d
 C_DEPS_AS_ARGS +=  \
 Biblioteca/74hc595.d \
 Biblioteca/atcommands.d \
-Biblioteca/atmega328.d \
 Biblioteca/atmega328_analog.d \
+Biblioteca/atmega328_dev.d \
 Biblioteca/atmega328_interrupt.d \
 Biblioteca/atmega328_irq.d \
 Biblioteca/atmega328_mapping.d \
@@ -193,6 +197,7 @@ Biblioteca/atmega328_timer1.d \
 Biblioteca/atmega328_timer2.d \
 Biblioteca/atmega328_twi.d \
 Biblioteca/atmega328_usart0.d \
+Biblioteca/atmega328_utils.d \
 Biblioteca/atmega_eeprom.d \
 Biblioteca/bt05_atcommands.d \
 Biblioteca/buffer.d \
@@ -242,14 +247,14 @@ Biblioteca/atcommands.o: ../Biblioteca/atcommands.c
 	@echo Finished building: $<
 	
 
-Biblioteca/atmega328.o: ../Biblioteca/atmega328.c
+Biblioteca/atmega328_analog.o: ../Biblioteca/atmega328_analog.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega328P  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega328P__ -DDEBUG  -I"../Biblioteca"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
 	@echo Finished building: $<
 	
 
-Biblioteca/atmega328_analog.o: ../Biblioteca/atmega328_analog.c
+Biblioteca/atmega328_dev.o: ../Biblioteca/atmega328_dev.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega328P  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega328P__ -DDEBUG  -I"../Biblioteca"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
@@ -306,6 +311,13 @@ Biblioteca/atmega328_twi.o: ../Biblioteca/atmega328_twi.c
 	
 
 Biblioteca/atmega328_usart0.o: ../Biblioteca/atmega328_usart0.c
+	@echo Building file: $<
+	@echo Invoking: XC8 C Compiler : 2.36
+	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega328P  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega328P__ -DDEBUG  -I"../Biblioteca"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Biblioteca/atmega328_utils.o: ../Biblioteca/atmega328_utils.c
 	@echo Building file: $<
 	@echo Invoking: XC8 C Compiler : 2.36
 	$(QUOTE)C:\Program Files\Microchip\xc8\v2.36\bin\xc8-cc.exe$(QUOTE)  -mcpu=ATmega328P  -mdfp="C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\xc8"  -c -x c -funsigned-char -funsigned-bitfields -mext=cci -D__ATmega328P__ -DDEBUG  -I"../Biblioteca"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

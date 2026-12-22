@@ -3,7 +3,7 @@
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega328 by ETT ET-BASE
-Update:   13012026
+Date:   2212026
 ************************************************************************/
 #ifndef _ATMEGA328_H_
 	#define _ATMEGA328_H_
@@ -12,10 +12,12 @@ Update:   13012026
 #ifndef F_CPU
 	#define F_CPU 8000000UL
 #endif
-
+/*** Constant & Macro ***/
+#define SRAMSTART 0x0100
+#define SRAMEND 0x08FF
 /*** Library ***/
 #include <avr/io.h>
-#include "atmega328_instance.h"
+#include "atmega328_dev.h"
 #include "atmega328_irq.h"
 #include <avr/boot.h>
 #include <avr/fuse.h>
@@ -23,43 +25,11 @@ Update:   13012026
 #include <avr/pgmspace.h>
 #include <util/atomic.h>
 #include <util/delay.h>
-
-/*** Constant & Macro ***/
-#define SRAMSTART 0x0100
-#define SRAMEND 0x08FF
 // Macros for common operations
 #define SET_REG(REG, HBITS)		(REG |= HBITS)
 #define CLEAR_REG(REG, HBITS)	(REG &= ~HBITS)
 #define READ_BIT(REG, BIT)		((REG >> BIT) & 1)
 #define TOGGLE_REG(REG, HBITS)	(REG ^= HBITS)
-
-/*******************************************************************/
-/********************** ATMEGA 328 IMAGE **************************/
-/*******************************************************************/
-typedef struct {
-	//		Second Layer
-	Atmega328GPWR_TypeDef* const gpwr;
-	Atmega328GPIAR_TypeDef* const gpiar;
-	Atmega328AnalogComparator_TypeDef* const ac;
-	Atmega328AnalogToDigitalConverter_TypeDef* const adc;
-	Atmega328CPURegister_TypeDef* const cpu;
-	Atmega328Eeprom_TypeDef* const eeprom;
-	Atmega328ExternalInterrupt_TypeDef* const exint;
-	Atmega328PORTB_TypeDef* const gpiob;
-	Atmega328PORTC_TypeDef* const gpioc;
-	Atmega328PORTD_TypeDef* const gpiod;
-	Atmega328SerialPeripherialInterface_TypeDef* const spi;
-	Atmega328TimerCounter1_TypeDef* const tc1;
-	Atmega328TimerCounter0_TypeDef* const tc0;
-	Atmega328TimerCounter2_TypeDef* const tc2;
-	Atmega328TwoWireSerialInterface_TypeDef* const twi;
-	Atmega328Usart0_TypeDef* const usart0;
-	Atmega328WatchdogTimer_TypeDef* const wdt;
-} dev_atmega328;
-
-/*** Global Header ***/
-dev_atmega328* dev(void);
-
 /*********************************************************************/
 /*************** Procedure and Function declaration ******************/
 /*********************************************************************/
@@ -73,7 +43,6 @@ uint16_t BAUDRATEdouble(uint32_t BAUD);
 uint16_t BAUDRATEsynchronous(uint32_t BAUD);
 void Atmega328ClockPrescalerSelect(volatile uint8_t prescaler);
 void Atmega328MoveInterruptsToBoot(void);
-
 /*********************************************************************/
 /*************** Procedure and Function declaration ******************/
 /*********************************************************************/
@@ -96,6 +65,4 @@ void ftdelayReset(uint8_t ID);
 
 #endif
 /*** EOF ***/
-
-
 

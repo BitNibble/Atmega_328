@@ -3,7 +3,7 @@
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega328 by ETT ET-BASE
-Update:   13012026
+Date:   22122026
 ************************************************************************/
 #ifndef _ATMEGA328_INSTANCE_H_
 	#define _ATMEGA328_INSTANCE_H_
@@ -12,12 +12,12 @@ Update:   13012026
 #include "atmega328_register.h"
 
 #define ZERO 0
-#define ONE 1
-#define TWO 2
-#define NIBBLE_BITS 4
-#define BYTE_BITS 8
-#define DBYTE_BITS 16
-#define WORD_BITS 32
+#define ONE 1UL
+#define TWO 2UL
+#define NIBBLE_BITS 4UL
+#define BYTE_BITS 8UL
+#define DBYTE_BITS 16UL
+#define WORD_BITS 32UL
 
 /*****************************/
 /**** SECOND HARDWARE LAYER ****/
