@@ -6,15 +6,15 @@ Hardware: Atmega328 by ETT ET-BASE
 Update:   2212026
 ************************************************************************/
 #ifndef _ATMEGA328_DEV_H_
-	#define _ATMEGA328_DEV_H_
-	
+#define _ATMEGA328_DEV_H_
+
 #include "atmega328_instance.h"
 
 /*******************************************************************/
 /********************** ATMEGA 328 IMAGE **************************/
 /*******************************************************************/
 typedef const struct {
-	//		Second Layer
+	// Second Layer
 	Atmega328GPWR_TypeDef* const gpwr;
 	Atmega328GPIAR_TypeDef* const gpiar;
 	Atmega328AnalogComparator_TypeDef* const ac;
@@ -39,6 +39,4 @@ dev_atmega328* dev(void);
 
 #endif
 /*** EOF ***/
-
-
 
